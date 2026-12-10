@@ -1,0 +1,13 @@
+{
+  "updated": "2026-12-10T17:52:02.898935",
+  "total_signals": 1,
+  "signals": [
+    {
+      "pair": "GBPJPY",
+      "signal": "DOWN",
+      "price": 208.9393,
+      "ema20": 209.123034,
+      "date": "2026-12-10"
+    }
+  ]
+}
