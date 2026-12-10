@@ -1,0 +1,225 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>JESSE FOREX SCREENER</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: #050707;
+    color: #fff;
+    font-family: Inter, Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 38px 18px 22px;
+}
+
+header {
+    text-align: center;
+    width: 100%;
+    max-width: 650px;
+}
+
+.logo {
+    width: 112px;
+    height: 112px;
+    object-fit: cover;
+    border-radius: 50%;
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-size: 27px;
+    letter-spacing: 3px;
+    font-weight: 700;
+    margin: 0;
+    color: #d8e9e5;
+}
+
+.subtitle {
+    color: #00b89c;
+    font-size: 14px;
+    letter-spacing: 1.2px;
+    margin-top: 12px;
+}
+
+main {
+    width: 100%;
+    max-width: 650px;
+    margin-top: 42px;
+}
+
+#signals {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.signal {
+    background: #101716;
+    border: 1px solid #20332f;
+    border-radius: 10px;
+    min-height: 76px;
+    padding: 15px 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.pair {
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.price {
+    color: #81938e;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.arrow {
+    font-size: 35px;
+    font-weight: 700;
+}
+
+.up {
+    color: #00d69b;
+}
+
+.down {
+    color: #ff505d;
+}
+
+.empty {
+    text-align: center;
+    color: #73817d;
+    font-size: 14px;
+    padding: 35px 10px;
+}
+
+footer {
+    margin-top: auto;
+    padding-top: 55px;
+    color: #64736e;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+@media (max-width: 480px) {
+    body {
+        padding-top: 28px;
+    }
+
+    .logo {
+        width: 100px;
+        height: 100px;
+    }
+
+    h1 {
+        font-size: 23px;
+        letter-spacing: 2px;
+    }
+
+    main {
+        margin-top: 32px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <img src="jesse.png" class="logo" alt="Jesse">
+
+    <h1>JESSE FOREX SCREENER</h1>
+
+    <div class="subtitle">
+        Cross interessanti nel Forex
+    </div>
+</header>
+
+<main>
+    <div id="signals">
+        <div class="empty">Caricamento...</div>
+    </div>
+</main>
+
+<footer>
+    JESSE-SCREENER · © 2026
+</footer>
+
+<script>
+async function loadSignals() {
+    const container = document.getElementById("signals");
+
+    try {
+        const response = await fetch("forex.json?t=" + Date.now());
+
+        if (!response.ok) {
+            throw new Error("JSON non disponibile");
+        }
+
+        const data = await response.json();
+
+        container.innerHTML = "";
+
+        if (!data.signals || data.signals.length === 0) {
+            container.innerHTML =
+                '<div class="empty">Nessun nuovo cross rilevato</div>';
+            return;
+        }
+
+        data.signals.forEach(signal => {
+            const direction = signal.signal === "UP" ? "up" : "down";
+            const arrow = signal.signal === "UP" ? "↑" : "↓";
+
+            const item = document.createElement("div");
+            item.className = "signal";
+
+            const info = document.createElement("div");
+
+            const pair = document.createElement("div");
+            pair.className = "pair";
+            pair.textContent = signal.pair;
+
+            const price = document.createElement("div");
+            price.className = "price";
+            price.textContent = signal.price;
+
+            info.appendChild(pair);
+            info.appendChild(price);
+
+            const icon = document.createElement("div");
+            icon.className = "arrow " + direction;
+            icon.textContent = arrow;
+
+            item.appendChild(info);
+            item.appendChild(icon);
+
+            container.appendChild(item);
+        });
+
+    } catch (error) {
+        container.innerHTML =
+            '<div class="empty">Dati temporaneamente non disponibili</div>';
+    }
+}
+
+loadSignals();
+setInterval(loadSignals, 60000);
+</script>
+
+</body>
+</html>
