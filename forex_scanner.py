@@ -10,7 +10,7 @@ API_KEY = os.getenv("TWELVE_DATA_API_KEY")
 PAIRS = [
     "EUR/USD", "GBP/USD", "USD/JPY",
     "USD/CAD", "GBP/JPY", "USD/CHF",
-    "AUD/USD", "NZD/USD", "EUR/GBP"
+    "AUD/USD", "NZD/USD"
 ]
 
 URL = "https://api.twelvedata.com/time_series"
