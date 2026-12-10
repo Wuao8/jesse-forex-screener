@@ -2,26 +2,28 @@
 import os
 import requests
 
-API_KEY = os.getenv("ALPACA_API_KEY")
-SECRET_KEY = os.getenv("ALPACA_SECRET_KEY")
+API_KEY = os.getenv("TWELVE_DATA_API_KEY")
 
-url = "https://data.alpaca.markets/v1beta1/forex/latest/rates"
+url = "https://api.twelvedata.com/time_series"
 
-params = {
-    "currency_pairs": "EUR/USD,GBP/USD,USD/JPY"
-}
+pairs = ["EUR/USD", "GBP/USD", "USD/JPY"]
 
-headers = {
-    "APCA-API-KEY-ID": API_KEY,
-    "APCA-API-SECRET-KEY": SECRET_KEY
-}
+for pair in pairs:
+    print(f"\nScanning {pair}...")
 
-response = requests.get(
-    url,
-    headers=headers,
-    params=params,
-    timeout=20
-)
+    params = {
+        "symbol": pair,
+        "interval": "1day",
+        "outputsize": 5,
+        "apikey": API_KEY
+    }
 
-print("HTTP:", response.status_code)
-print(response.text)
+    response = requests.get(url, params=params, timeout=20)
+    data = response.json()
+
+    if "values" in data:
+        print("SUCCESS!")
+        for candle in data["values"]:
+            print(candle["datetime"], candle["close"])
+    else:
+        print("ERROR:", data)
