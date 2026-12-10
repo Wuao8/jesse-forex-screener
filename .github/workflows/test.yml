@@ -20,8 +20,7 @@ jobs:
       - name: Install requests
         run: pip install requests
 
-      - name: Test Alpaca Forex
+      - name: Test Twelve Data Forex
         env:
-          ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
-          ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+          TWELVE_DATA_API_KEY: ${{ secrets.TWELVE_DATA_API_KEY }}
         run: python test_forex.py
