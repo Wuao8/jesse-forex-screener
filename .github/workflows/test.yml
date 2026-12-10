@@ -23,4 +23,4 @@ jobs:
       - name: Test Twelve Data Forex
         env:
           TWELVE_DATA_API_KEY: ${{ secrets.TWELVE_DATA_API_KEY }}
-        run: run: python forex_scanner.py
+        run: python forex_scanner.py
